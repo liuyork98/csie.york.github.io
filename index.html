@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/USER/Desktop/ch9/ch9-2.html# -->
+<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>ch9-2 使用 CSS 製作多層級選單（美化版）</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* 全域設定與柔和背景 */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", "標楷體", sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f4ea 100%);
+            color: #1f2937;
+        }
+
+        .page-header {
+            max-width: 900px;
+            margin: 0 auto 24px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: #0f4c81;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            margin: 0;
+            font-size: 14px;
+            color: #52606d;
+        }
+
+        /* 清除預設清單樣式 */
+        .menu,
+        .menu ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        /* 第一層主選單列 */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 76, 129, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .menu > li {
+            position: relative;
+        }
+
+        /* 連結按鈕樣式 */
+        .menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 148px;
+            padding: 11px 18px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #1e3a5f;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+            border: 1px solid #d6e4f0;
+            border-radius: 10px;
+            transition: all 0.22s ease;
+        }
+
+        /* 滑鼠移入或子選單展開時的按鈕狀態 */
+        .menu li:hover > a,
+        .menu a:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            border-color: #0284c7;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* 下拉選單容器（第二層與第三層） */
+        .menu ul {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 175px;
+            padding: 8px;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+            z-index: 20;
+
+            /* 搭配透明度與位移過渡，比單純 display 更有質感 */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+
+        /* 第二層內每個項目之間留一點間距 */
+        .menu ul li {
+            position: relative;
+        }
+
+        .menu ul li + li {
+            margin-top: 4px;
+        }
+
+        .menu ul a {
+            min-width: 100%;
+            padding: 9px 14px;
+            font-size: 15px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            box-shadow: none;
+            transform: none;
+            color: #334155;
+        }
+
+        .menu ul li:hover > a,
+        .menu ul a:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
+            transform: translateX(2px);
+        }
+
+        /* 第三層子選單往右側展開 */
+        .menu ul li > ul {
+            top: -8px;
+            left: calc(100% + 10px);
+            z-index: 30;
+        }
+
+        /* 滑鼠移入 li 時顯示下一層選單 */
+        .menu li:hover > ul {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu ul li:hover > ul {
+            transform: translateX(0);
+        }
+
+        /* 讓有子選單的項目顯示小箭頭 */
+        .has-sub > a::after {
+            content: "▾";
+            font-size: 12px;
+            opacity: 0.75;
+        }
+
+        .menu ul .has-sub > a::after {
+            content: "▸";
+            font-size: 13px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>台灣精選景點導覽</h1>
+        <p>將滑鼠移至景點分類上即可展開子選單與美食推薦</p>
+    </header>
+
+    <ul class="menu">
+        <li class="has-sub">
+            <a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">台北景點</a>
+            <ul>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">台北101</a></li>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">迪化街</a></li>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">士林夜市</a></li>
+            </ul>
+        </li>
+        <li class="has-sub">
+            <a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">澎湖景點</a>
+            <ul>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">跨海大橋</a></li>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">沙灘</a></li>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">觀音亭</a></li>
+            </ul>
+        </li>
+        <li class="has-sub">
+            <a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">台南景點</a>
+            <ul>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">赤崁樓</a></li>
+                <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">台南孔廟</a></li>
+                <li class="has-sub">
+                    <a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">台南小吃</a>
+                    <ul>
+                        <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">八寶冰</a></li>
+                        <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">蚵仔煎</a></li>
+                        <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">米糕</a></li>
+                        <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">牛肉湯</a></li>
+                        <li><a href="file:///C:/Users/USER/Desktop/ch9/ch9-2.html#">肉燥飯</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+</body></html>
